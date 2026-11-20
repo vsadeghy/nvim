@@ -95,7 +95,7 @@ Map("n", "<leader>tl", function()
 		vim.diagnostic.config { virtual_text = false }
 	end
 end, "toggle visual elements")
-Map("n", "<leader>tw", function() vim.opt.wrap = not vim.opt.wrap end, "toggle wrap")
+Map("n", "<leader>tw", function() vim.opt.wrap = not vim.opt.wrap:get() end, "toggle wrap")
 Map("n", "<leader>th", function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end, "toggle hints")
 
 --tmux
