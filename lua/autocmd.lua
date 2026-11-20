@@ -1,9 +1,9 @@
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "man",
-	callback = function()
-		vim.keymap.set("n", "d", "<C-d>", { nowait = true })
-		vim.keymap.set("n", "u", "<C-u>", { nowait = true })
-		vim.keymap.set("n", "g", "gg", { nowait = true, buffer = true })
+	callback = function(args)
+		vim.keymap.set("n", "d", "<C-d>", { nowait = true, buf = args.buf })
+		vim.keymap.set("n", "u", "<C-u>", { nowait = true, buf = args.buf })
+		vim.keymap.set("n", "g", "gg", { nowait = true, buf = args.buf })
 	end,
 })
 vim.api.nvim_create_autocmd("TermOpen", { command = "startinsert" })
