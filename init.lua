@@ -140,6 +140,7 @@ local function gh(repo) return "https://github.com/" .. repo end
 vim.pack.add {
 	{ src = gh "catppuccin/nvim", name = "catppuccin" },
 	gh "neovim/nvim-lspconfig",
+	gh "wakatime/vim-wakatime",
 	gh "stevearc/oil.nvim",
 	gh "folke/which-key.nvim",
 	gh "mbbill/undotree",
