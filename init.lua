@@ -152,6 +152,8 @@ vim.pack.add {
 	gh "nvim-lua/plenary.nvim",
 	gh "ibhagwan/fzf-lua",
 	gh "stevearc/quicker.nvim",
+	gh "kevinhwang91/nvim-bqf",
+	{ src = gh "junegunn/fzf", build = "fzf#install" },
 	gh "thePrimeagen/refactoring.nvim",
 	gh "nvimdev/guard.nvim",
 	gh "nvimdev/guard-collection",
@@ -170,6 +172,7 @@ end
 Map("n", "<leader>e", c "Oil", "Files")
 local quicker = require "quicker"
 quicker.setup { keys = { { ",", quicker.toggle_expand, desc = "Expand quickfix context" } } }
+require("bqf").setup { func_map = { filter = "<M-q>", vsplit = "<M-v>", split = "<M-s>" } }
 require("nvim-treesitter").install { "html", "css", "typescript", "svelte" }
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function(ev)
