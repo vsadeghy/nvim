@@ -4,6 +4,7 @@ vim.g.mapleader = " "
 vim.g.novisual = false -- toggle visual elements linke number and list, so you can copy in client without them
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.exrc = true
 vim.opt.cursorline = true
 vim.opt.breakindent = true
 vim.opt.linebreak = true
@@ -24,11 +25,19 @@ vim.opt.winborder = "rounded"
 vim.opt.colorcolumn = "80"
 vim.opt.list = true
 vim.opt.arabicshape = false
+vim.opt.confirm = true
+vim.opt.nrformats:append "blank"
+vim.opt.path:append "**"
+vim.opt.grepprg = "rg --vimgrep --no-messages --smart-case"
+vim.opt.wildoptions:append "fuzzy"
 vim.opt.listchars:append {
 	multispace = "·",
 	lead = "·",
 	trail = ".",
 }
+vim.opt.foldlevel = 999
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 --mappings
 local function ext(tbl1, tbl2) return vim.tbl_extend("force", tbl1, tbl2) end
@@ -61,7 +70,6 @@ Map("v", "p", '"_dP')
 Map("n", "yA", c "%y", "Yank All")
 Map("n", "dA", c "%d", "Delete All")
 Map({ "n", "v" }, "<leader>d", '0"_D', "Better Delete Line")
-Map("n", "<leader>e", c "Oil", "Files")
 Map("n", "x", '"_x')
 Map("n", "gK", "@='ddkPJ'<cr>", "join reverse")
 Map("n", "gl", "<C-^>", "alternate file")
@@ -94,7 +102,7 @@ Map("n", "<leader>th", function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hi
 local function move_pane(direction, tmux_cmd)
 	return function()
 		local curwin = vim.api.nvim_get_current_win()
-		vim.cmd("wincmd " .. direction)
+		vim.cmd.wincmd(direction)
 		if curwin == vim.api.nvim_get_current_win() then vim.fn.system("tmux select-pane " .. tmux_cmd) end
 	end
 end
@@ -104,6 +112,26 @@ Map({ "", "!", "t" }, "<M-Left>", move_pane("h", "-L"))
 Map({ "", "!", "t" }, "<M-Right>", move_pane("l", "-R"))
 
 require "autocmd"
+
+--lsp
+-- https://github.com/neovim/nvim-lspconfig/tree/master/lsp
+vim.lsp.enable {
+	-- "lua_ls",
+	"tsc",
+	-- "ts_ls",
+	"html",
+	"css",
+	-- "svelte",
+	-- "tailwindcss",
+	-- "jsonls",
+	-- "pyright",
+	-- "tinymist",
+	"bashls",
+	-- "taplo",
+	"gh_actions_ls",
+	-- "hls",
+}
+vim.diagnostic.config { virtual_text = true }
 
 if vim.fn.has "nvim-0.12" == 0 then return end
 --plugins
@@ -130,34 +158,17 @@ vim.pack.add {
 	{ src = gh "saghen/blink.cmp", version = vim.version.range "1.*" },
 	gh "nvim-tree/nvim-tree.lua",
 }
+require("catppuccin").setup { transparent_background = true }
 
 vim.cmd "colorscheme catppuccin-macchiato"
-for _, group in ipairs {
-	"Normal",
-	"NormalNC",
-	"NormalFloat",
-	"FloatBorder",
-	"SignColumn",
-	"LineNr",
-	"CursorLineNr",
-	"Folded",
-	"FoldColumn",
-} do
-	vim.api.nvim_set_hl(0, group, { bg = "none", ctermbg = "none" })
-end
 
-for _, pack in ipairs {
-	"nvim-treesitter.config",
-	"mini.surround",
-	"refactoring",
-	"oil",
-	"nvim-tree",
-	"quicker",
-	"ts-error-translator",
-} do
+for _, pack in ipairs { "mini.surround", "oil", "nvim-tree" } do
 	require(pack).setup()
 end
 
+Map("n", "<leader>e", c "Oil", "Files")
+local quicker = require "quicker"
+quicker.setup { keys = { { ",", quicker.toggle_expand, desc = "Expand quickfix context" } } }
 require("nvim-treesitter").install { "html", "css", "typescript", "svelte" }
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function(ev)
@@ -172,26 +183,6 @@ require("fzf-lua").register_ui_select()
 require("which-key").setup { preset = "helix" }
 Map("n", "<leader>o", c "NvimTreeOpen", "nvim tree")
 
---lsp
--- https://github.com/neovim/nvim-lspconfig/tree/master/lsp
-vim.lsp.enable {
-	"lua_ls",
-	-- "ts_ls",
-	"tsc",
-	"html",
-	"css",
-	"svelte",
-	"tailwindcss",
-	"jsonls",
-	"pyright",
-	"tinymist",
-	"bashls",
-	"taplo",
-	"gh_actions_ls",
-	"hls",
-}
-vim.diagnostic.config { virtual_text = true }
-Map("n", "gR", vim.lsp.buf.rename, "rename")
 require("blink.cmp").setup { keymap = { ["<C-n>"] = false, ["<C-p>"] = false } }
 require("supermaven-nvim").setup { ignore_filetypes = { "bigfile", "oil" }, keymaps = { accept_word = "<C-tab>" } }
 
@@ -223,10 +214,10 @@ Map("v", "<leader>g", fl "grep_visual", "recent files")
 Map("n", "<C-g>", fl "live_grep", "live grep")
 Map("n", "<C-M-G>", fl "grep resume=true", "grep last")
 Map("n", "gd", fl "lsp_definitions", "definitions")
-Map("n", "gr", fl "lsp_references", { desc = "references", nowait = true })
-Map("n", "gi", fl "lsp_implementations", "implementations")
-Map("n", "gI", "`.", "last Insert")
-Map("n", "gt", fl "lsp_typedefs", "type definitions")
+-- Map("n", "gr", fl "lsp_references", { desc = "references", nowait = true })
+-- Map("n", "gi", fl "lsp_implementations", "implementations")
+-- Map("n", "gI", "`.", "last Insert")
+-- Map("n", "gt", fl "lsp_typedefs", "type definitions")
 Map("n", "gk", vim.diagnostic.open_float, "diagnostics")
 Map("n", "<leader>lf", fl "lsp_finder", "lsp finder")
 Map("n", "<leader>ld", fl "diagnostics_document", "diagnostics")
