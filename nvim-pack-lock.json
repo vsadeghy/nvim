@@ -3,7 +3,7 @@
     "LuaSnip": {
       "rev": "642b0c595e11608b4c18219e93b88d7637af27bc",
       "src": "https://github.com/L3MON4D3/LuaSnip",
-      "version": "'v2.5.0'"
+      "version": "2.0.0 - 3.0.0"
     },
     "actions-preview.nvim": {
       "rev": "cb938c2",
@@ -33,10 +33,6 @@
     "guard.nvim": {
       "rev": "addb8d2f40662b8b62d60dd7d18f503beb2332e7",
       "src": "https://github.com/nvimdev/guard.nvim"
-    },
-    "lazygit.nvim": {
-      "rev": "9ffc6103926718f7070fb4017694543cd7dc9718",
-      "src": "https://github.com/kdheepak/lazygit.nvim"
     },
     "mini.surround": {
       "rev": "5357f00aca51a3b43e7775901b1ad9699f8c2678",
@@ -86,17 +82,9 @@
       "rev": "4a6883cb13fe097a20a046eb55f6dffd239276e3",
       "src": "https://github.com/stevearc/quicker.nvim"
     },
-    "refactoring.nvim": {
-      "rev": "684b3484796ea44595bebbfddee4fa4dbfc90939",
-      "src": "https://github.com/thePrimeagen/refactoring.nvim"
-    },
     "supermaven-nvim": {
       "rev": "07d20fc",
       "src": "https://github.com/supermaven-inc/supermaven-nvim"
-    },
-    "ts-error-translator.nvim": {
-      "rev": "558abff11b9e8f4cefc0de09df780c56841c7a4b",
-      "src": "https://github.com/dmmulroy/ts-error-translator.nvim"
     },
     "typst-preview.nvim": {
       "rev": "64469f8",

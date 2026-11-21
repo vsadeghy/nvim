@@ -139,23 +139,19 @@ if vim.fn.has "nvim-0.12" == 0 then return end
 local function gh(repo) return "https://github.com/" .. repo end
 vim.pack.add {
 	{ src = gh "catppuccin/nvim", name = "catppuccin" },
+	gh "nvim-treesitter/nvim-treesitter",
 	gh "neovim/nvim-lspconfig",
 	gh "wakatime/vim-wakatime",
 	gh "stevearc/oil.nvim",
 	gh "folke/which-key.nvim",
 	gh "mbbill/undotree",
-	{ src = gh "L3MON4D3/LuaSnip", version = "v2.5.0", build = "make install_jsregexp" },
+	{ src = gh "L3MON4D3/LuaSnip", version = vim.version.range "v2.*", build = "make install_jsregexp" },
 	gh "supermaven-inc/supermaven-nvim",
-	gh "nvim-treesitter/nvim-treesitter",
-	gh "kdheepak/lazygit.nvim",
-	gh "dmmulroy/ts-error-translator.nvim",
 	gh "nvim-mini/mini.surround",
-	gh "nvim-lua/plenary.nvim",
 	gh "ibhagwan/fzf-lua",
 	gh "stevearc/quicker.nvim",
 	gh "kevinhwang91/nvim-bqf",
 	{ src = gh "junegunn/fzf", build = "fzf#install" },
-	gh "thePrimeagen/refactoring.nvim",
 	gh "nvimdev/guard.nvim",
 	gh "nvimdev/guard-collection",
 	gh "chomosuke/typst-preview.nvim",
@@ -174,6 +170,7 @@ Map("n", "<leader>e", c "Oil", "Files")
 local quicker = require "quicker"
 quicker.setup { keys = { { ",", quicker.toggle_expand, desc = "Expand quickfix context" } } }
 require("bqf").setup { func_map = { filter = "<M-q>", vsplit = "<M-v>", split = "<M-s>" } }
+
 require("nvim-treesitter").install { "html", "css", "typescript", "svelte" }
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function(ev)
