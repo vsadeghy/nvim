@@ -139,6 +139,7 @@ if vim.fn.has "nvim-0.12" == 0 then return end
 local function gh(repo) return "https://github.com/" .. repo end
 vim.pack.add {
 	{ src = gh "catppuccin/nvim", name = "catppuccin" },
+	gh "neovim/nvim-lspconfig",
 	gh "stevearc/oil.nvim",
 	gh "folke/which-key.nvim",
 	gh "mbbill/undotree",
