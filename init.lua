@@ -115,22 +115,6 @@ require "autocmd"
 
 --lsp
 -- https://github.com/neovim/nvim-lspconfig/tree/master/lsp
-vim.lsp.enable {
-	-- "lua_ls",
-	"tsc",
-	-- "ts_ls",
-	"html",
-	"css",
-	-- "svelte",
-	-- "tailwindcss",
-	-- "jsonls",
-	-- "pyright",
-	-- "tinymist",
-	"bashls",
-	-- "taplo",
-	"gh_actions_ls",
-	-- "hls",
-}
 vim.diagnostic.config { virtual_text = true }
 
 if vim.fn.has "nvim-0.12" == 0 then return end
